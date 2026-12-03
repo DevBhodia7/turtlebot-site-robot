@@ -1,0 +1,30 @@
+# Parameters of the vision nodes, loaded by construction_robot.launch.py.
+# The values are the ones used in the recorded demonstration run.
+sheet_detector:
+  ros__parameters:
+    image_topic: /image_raw
+    rate_hz: 5.0               # frames processed per second
+    width: 160                 # frames resized to 160 px wide
+    min_fraction: 0.04         # sheet blob must cover at least 4 % of the image
+    min_rectangularity: 0.82   # area / rotated bounding box (A4 sheet about 0.95, circle 0.785)
+    frames_required: 3         # consecutive frames needed to change state
+    red_hue_split: 175         # median hue >= 175 (or <= 10) is red, below is pink
+
+zone_inspector:
+  ros__parameters:
+    image_topic: /image_raw
+    settle_s: 1.5              # wait after arrival before taking frames
+    frames: 10                 # fresh frames used for the vote
+    sample_period_s: 0.2
+    min_zone_fraction: 0.005
+    min_shape_fraction: 0.002
+    min_solidity: 0.90
+    min_paper_ring: 0.50
+
+bulb_counter:
+  ros__parameters:
+    image_topic: /image_raw
+    settle_s: 1.5
+    frames: 10
+    sample_period_s: 0.25
+    max_box_frac: 0.5

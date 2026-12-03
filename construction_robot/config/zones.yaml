@@ -1,0 +1,18 @@
+pink:
+  name: Mechanical Zone
+  x: 0.209
+  y: 0.842
+  qz: 0.7603
+  qw: 0.6496
+blue:
+  name: Electrical Zone
+  x: 0.162
+  y: 0.055
+  qz: 0.9864
+  qw: 0.1645
+yellow:
+  name: Material Storage Zone
+  x: 1.549
+  y: 0.869
+  qz: 0.7227
+  qw: 0.6911
